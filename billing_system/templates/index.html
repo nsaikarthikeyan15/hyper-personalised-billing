@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-2xl font-semibold text-sky-700">Problem</h2>
+    <p class="mt-3 text-gray-700">Identify loyal customers in-store using facial recognition so retailers can deliver personalized experiences instantly.</p>
+    <h3 class="mt-4 font-medium">How it works</h3>
+    <ul class="list-disc ml-5 mt-2 text-gray-700">
+      <li>Register customer with photo & info</li>
+      <li>Recognize via webcam or snapshot</li>
+      <li>Open personalized dashboard & apply loyalty logic</li>
+    </ul>
+    <a href="{{ url_for('recognize') }}" class="inline-block mt-4 px-4 py-2 bg-sky-600 text-white rounded">Start Recognition →</a>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-2xl font-semibold text-sky-700">Quick Actions</h2>
+    <div class="mt-4 space-y-3">
+      <a href="{{ url_for('register') }}" class="block p-3 border rounded hover:shadow">Register Customer</a>
+      <a href="{{ url_for('customers') }}" class="block p-3 border rounded hover:shadow">View Customers</a>
+      <a href="{{ url_for('bills') }}" class="block p-3 border rounded hover:shadow">View Bills</a>
+      <a href="{{ url_for('init_db_route') }}" class="block p-3 border rounded hover:shadow">Initialize DB (if not ready)</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

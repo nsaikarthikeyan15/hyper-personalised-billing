@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow">
+  <h2 class="text-xl font-semibold text-sky-700">Register New Customer</h2>
+  <form method="post" enctype="multipart/form-data" class="mt-4 space-y-4">
+    <div>
+      <label class="block text-sm">Full name</label>
+      <input name="name" class="w-full border rounded p-2" required />
+    </div>
+    <div>
+      <label class="block text-sm">Phone</label>
+      <input name="phone" class="w-full border rounded p-2" required />
+    </div>
+    <div>
+      <label class="block text-sm">Email</label>
+      <input name="email" type="email" class="w-full border rounded p-2" required />
+    </div>
+    <div>
+      <label class="block text-sm">Location</label>
+      <input name="location" class="w-full border rounded p-2" />
+    </div>
+    <div>
+      <label class="block text-sm">Upload face image</label>
+      <input name="image" type="file" accept="image/*" class="w-full" required />
+    </div>
+    <div class="flex gap-3">
+      <button class="px-4 py-2 bg-sky-600 text-white rounded">Register</button>
+      <a href="{{ url_for('customers') }}" class="px-4 py-2 border rounded">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

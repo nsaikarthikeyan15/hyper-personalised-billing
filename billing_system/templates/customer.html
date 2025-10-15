@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-xl font-semibold text-sky-700">{{ customer[1] }}</h2>
+    <p class="text-gray-700 mt-2">Phone: {{ customer[2] }} • Email: {{ customer[3] }}</p>
+    <p class="mt-2">Location: {{ customer[5] }}</p>
+    <p class="mt-2">Stars: {{ '⭐' * customer[4] }} ({{ customer[4] }}/5)</p>
+    <div class="mt-4 space-x-2">
+      <a class="px-3 py-2 bg-sky-600 text-white rounded" href="{{ url_for('checkout', cid=customer[0]) }}">Checkout</a>
+      <form method="post" action="{{ url_for('delete_customer', cid=customer[0]) }}" style="display:inline;">
+        <button class="px-3 py-2 border rounded">Delete</button>
+      </form>
+    </div>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h3 class="font-medium">Recent Bills</h3>
+    <ul class="mt-3 space-y-2">
+      {% for b in bills %}
+        <li class="p-2 border rounded">
+          {{ b[2] }} • ₹{{ '%.2f'|format(b[3]) }} <span class="text-sm text-gray-500">({{ b[4] }})</span>
+        </li>
+      {% else %}
+        <li class="text-gray-500">No bills yet</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

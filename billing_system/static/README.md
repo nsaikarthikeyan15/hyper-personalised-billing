@@ -1,0 +1,1 @@
+Static assets (if any). For hackathon speed webcam capture is inline in templates.

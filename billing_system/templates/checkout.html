@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow">
+  <h2 class="text-xl font-semibold text-sky-700">Checkout for {{ customer[1] }}</h2>
+  <form method="post" class="mt-4 space-y-4">
+    <div>
+      <label>Product name</label>
+      <input name="product" class="w-full border rounded p-2" required />
+    </div>
+    <div>
+      <label>Amount (INR)</label>
+      <input name="amount" type="number" step="0.01" class="w-full border rounded p-2" required />
+    </div>
+    <div class="flex items-center">
+      <input type="checkbox" name="redeem" id="redeem" class="mr-2" />
+      <label for="redeem">Redeem stars for discount (10% per star, up to 50%)</label>
+    </div>
+    <div>
+      <button class="px-4 py-2 bg-sky-600 text-white rounded">Complete Purchase</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

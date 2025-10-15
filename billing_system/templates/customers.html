@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 rounded-xl shadow">
+  <h2 class="text-xl font-semibold text-sky-700">Registered Customers</h2>
+  <table class="w-full mt-4 table-auto">
+    <thead>
+      <tr class="text-left text-sm text-gray-600">
+        <th class="p-2">ID</th><th class="p-2">Name</th><th>Phone</th><th>Email</th><th>Stars</th><th>Location</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in customers %}
+      <tr class="border-t">
+        <td class="p-2">{{ c[0] }}</td>
+        <td class="p-2">{{ c[1] }}</td>
+        <td>{{ c[2] }}</td>
+        <td>{{ c[3] }}</td>
+        <td>{{ '⭐' * c[4] }} ({{ c[4] }}/5)</td>
+        <td>{{ c[5] }}</td>
+        <td>
+          <a class="px-2 py-1 text-sm bg-sky-600 text-white rounded" href="{{ url_for('customer_profile', cid=c[0]) }}">Open</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

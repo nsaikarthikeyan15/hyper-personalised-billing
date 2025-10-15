@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retail Loyalty Vision - {{ title|default('') }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gradient-to-br from-sky-50 to-white min-h-screen">
+    <nav class="bg-white/80 backdrop-blur-md shadow py-4">
+      <div class="container mx-auto px-4 flex items-center justify-between">
+        <a href="{{ url_for('index') }}" class="text-xl font-semibold text-sky-700">Retail Loyalty Vision</a>
+        <div class="space-x-3">
+          <a href="{{ url_for('index') }}" class="px-3 py-1 hover:underline">Home</a>
+          <a href="{{ url_for('register') }}" class="px-3 py-1 hover:underline">Register</a>
+          <a href="{{ url_for('recognize') }}" class="px-3 py-1 hover:underline">Recognize</a>
+          <a href="{{ url_for('customers') }}" class="px-3 py-1 hover:underline">Customers</a>
+          <a href="{{ url_for('bills') }}" class="px-3 py-1 hover:underline">Bills</a>
+        </div>
+      </div>
+    </nav>
+    <main class="container mx-auto px-4 py-8">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="space-y-2">
+            {% for cat, msg in messages %}
+              <div class="p-3 rounded {{ 'bg-green-100 text-green-800' if cat=='success' else ('bg-yellow-100 text-yellow-800' if cat=='warning' else 'bg-red-100 text-red-800') }}">
+                {{ msg }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="text-center py-6 text-sm text-gray-600">
+      Built for hackathon • Facial recognition + loyalty • Keep privacy in mind when testing
+    </footer>
+  </body>
+</html>

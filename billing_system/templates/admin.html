@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 rounded-xl shadow">
+  <h2 class="text-xl font-semibold text-sky-700">Admin Console</h2>
+  <div class="mt-4 flex gap-3">
+    <a href="{{ url_for('export_customers') }}" class="px-3 py-2 bg-sky-600 text-white rounded">Export Customers CSV</a>
+    <form action="{{ url_for('import_customers') }}" method="post" enctype="multipart/form-data">
+      <input type="file" name="csv" accept=".csv" required>
+      <button class="px-3 py-2 border rounded">Import CSV</button>
+    </form>
+  </div>
+  <h3 class="mt-4 font-medium">Customers</h3>
+  <table class="w-full mt-2 table-auto"><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Stars</th></tr></thead>
+  <tbody>{% for c in customers %}<tr class="border-t"><td class="p-2">{{ c[0] }}</td><td>{{ c[1] }}</td><td>{{ c[2] }}</td><td>{{ c[3] }}</td><td>{{ c[4] }}</td></tr>{% endfor %}</tbody></table>
+  <h3 class="mt-4 font-medium">Recent Bills</h3>
+  <table class="w-full mt-2 table-auto"><thead><tr><th>ID</th><th>Customer</th><th>Product</th><th>Amount</th></tr></thead>
+  <tbody>{% for b in bills %}<tr class="border-t"><td class="p-2">{{ b[0] }}</td><td>{{ b[1] }}</td><td>{{ b[2] }}</td><td>₹{{ '%.2f'|format(b[3]) }}</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

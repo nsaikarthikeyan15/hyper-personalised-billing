@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+  <h2 class="text-xl font-semibold text-sky-700">Recognize Customer</h2>
+  <p class="mt-2 text-gray-600">Use the webcam to capture live face or upload an image.</p>
+  <div class="mt-4 grid md:grid-cols-2 gap-4">
+    <div>
+      <h3 class="font-medium">Webcam</h3>
+      <video id="video" autoplay playsinline class="w-full rounded border"></video>
+      <div class="mt-2 flex gap-2">
+        <button id="captureBtn" class="px-3 py-2 bg-sky-600 text-white rounded">Capture</button>
+        <button id="stopBtn" class="px-3 py-2 border rounded">Stop</button>
+      </div>
+      <form id="captureForm" method="post">
+        <input type="hidden" name="data_url" id="dataUrlInput" />
+      </form>
+    </div>
+    <div>
+      <h3 class="font-medium">Upload Image</h3>
+      <form method="post" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required />
+        <div class="mt-2">
+          <button class="px-3 py-2 bg-sky-600 text-white rounded">Upload & Recognize</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+const video = document.getElementById('video');
+const captureBtn = document.getElementById('captureBtn');
+const stopBtn = document.getElementById('stopBtn');
+const dataUrlInput = document.getElementById('dataUrlInput');
+let stream = null;
+async function startCamera(){
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    video.srcObject = stream;
+  } catch (e) {
+    alert("Camera not accessible: " + e.message);
+  }
+}
+startCamera();
+captureBtn.onclick = () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  const dataUrl = canvas.toDataURL('image/png');
+  dataUrlInput.value = dataUrl;
+  fetch('', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'data_url=' + encodeURIComponent(dataUrl)
+  }).then(r => location.reload()).catch(e => alert(e));
+};
+stopBtn.onclick = () => {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+};
+</script>
+{% endblock %}

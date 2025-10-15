@@ -1,0 +1,2 @@
+import React from 'react';
+export default function App(){ return (<div style={{padding:20}}><h1>Retail Loyalty Vision - React Frontend</h1><p>This is a minimal scaffold. For the hackathon use the Flask templates or expand this app.</p></div>); }
